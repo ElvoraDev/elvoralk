@@ -41,17 +41,12 @@ export function SiteHeader() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-3">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 rounded-full bg-[#6247aa] text-white flex items-center justify-center shadow-sm shadow-[#6247aa]/25 group-hover:bg-[#4c3589] transition-colors">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-editorial text-3xl font-semibold tracking-tight leading-none text-[#191624]">
-                {BRAND.wordmark}
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.24em] text-[#6247aa] font-semibold mt-0.5">
-                Discover the Art of Living
-              </span>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt={BRAND.name}
+              className="h-10 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Links */}

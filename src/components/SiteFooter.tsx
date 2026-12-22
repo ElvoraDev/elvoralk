@@ -14,17 +14,12 @@ export function SiteFooter() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#6247aa] text-white flex items-center justify-center">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <div>
-                <span className="font-editorial text-3xl font-semibold tracking-tight block leading-none">
-                  {BRAND.wordmark}
-                </span>
-                <span className="text-[10px] uppercase tracking-[0.24em] text-purple-300 mt-1 block">
-                  {BRAND.tagline}
-                </span>
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.png"
+                alt={BRAND.name}
+                className="h-10 w-auto object-contain"
+              />
             </Link>
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
               A world of exceptional finds, distinctive collections and
@@ -136,14 +131,6 @@ export function SiteFooter() {
                   className="hover:text-white transition-colors"
                 >
                   Seller Portal Sign In
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/admin/login"
-                  className="hover:text-white transition-colors"
-                >
-                  Admin Portal Sign In
                 </Link>
               </li>
             </ul>
