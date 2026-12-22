@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #6247aa;
+  --brand-dark: #4c3589;
+  --brand-deep: #2d1e59;
+  --brand-light: #efeaf9;
+  --brand-soft: #f7f4fc;
+  --paper: #faf8f5;
+  --ink: #191624;
+  --muted: #645f73;
+  --footer: #191330;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-light: var(--brand-light);
+  --color-brand-soft: var(--brand-soft);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-footer: var(--footer);
+  --font-sans: var(--font-plus-jakarta);
+  --font-serif: var(--font-cormorant);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Custom subtle scrollbars (from Elegent Escape theme) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f1ea;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7bce6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6247aa;
+}
+
+/* Christmas Snowflakes Effect */
+@keyframes elvora-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 24px), 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0) rotate(360deg);
+  }
+}
+
+.elvora-snowflake {
+  position: absolute;
+  top: -10vh;
+  color: #b7a6e8;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+  will-change: transform;
+  animation-name: elvora-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elvora-snow-container {
+    display: none;
+  }
+}
