@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --brand: #6247aa;
-  --brand-dark: #4c3589;
-  --brand-deep: #2d1e59;
-  --brand-light: #efeaf9;
-  --brand-soft: #f7f4fc;
+  --brand: #3b1d7a;
+  --brand-dark: #281058;
+  --brand-deep: #180838;
+  --brand-light: #ebe4f8;
+  --brand-soft: #f5f1fc;
   --paper: #faf8f5;
-  --ink: #191624;
-  --muted: #645f73;
-  --footer: #191330;
+  --ink: #120d1d;
+  --muted: #5a536b;
+  --footer: #110628;
 }
 
 @theme inline {
@@ -87,4 +87,24 @@ body {
   .elvora-snow-container {
     display: none;
   }
+}
+
+/* Collections Continuous Right-Sliding Loop */
+@keyframes elvora-slide-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.elvora-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: elvora-slide-right 28s linear infinite;
+}
+
+.elvora-marquee-right:hover {
+  animation-play-state: paused;
 }

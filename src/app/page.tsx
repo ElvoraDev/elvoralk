@@ -1,8 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles, Star } from "lucide-react";
-import { COLLECTIONS, INITIAL_PRODUCTS } from "@/lib/store-data";
+import { INITIAL_PRODUCTS } from "@/lib/store-data";
 import { VipSection } from "@/components/VipSection";
+import { CollectionsMarquee } from "@/components/CollectionsMarquee";
+import { HomeAdSlider } from "@/components/HomeAdSlider";
 
 const PILLARS = [
   {
@@ -23,17 +25,15 @@ const PILLARS = [
 ];
 
 export default function HomePage() {
-  const craftVault = COLLECTIONS[0];
-
   return (
     <div className="bg-[#faf8f5]">
-      {/* 1. Hero Section — Styled with Elegent Escape editorial luxury palette */}
-      <section className="relative overflow-hidden bg-[#191330] text-white">
+      {/* 1. Hero Section — Darker Royal Purple Editorial Luxury Palette */}
+      <section className="relative overflow-hidden bg-[#110628] text-white">
         <div
-          className="absolute inset-0 opacity-30"
+          className="absolute inset-0 opacity-35"
           style={{
             background:
-              "radial-gradient(circle at 20% 20%, #6247aa 0%, transparent 50%), radial-gradient(circle at 80% 70%, #4c3589 0%, transparent 50%)",
+              "radial-gradient(circle at 20% 20%, #3b1d7a 0%, transparent 50%), radial-gradient(circle at 80% 70%, #281058 0%, transparent 50%)",
           }}
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-8 pt-20 pb-16 sm:pt-28 sm:pb-24">
@@ -43,7 +43,7 @@ export default function HomePage() {
               A World of Exceptional Finds
             </p>
 
-            <h1 className="font-editorial text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.03] mt-6">
+            <h1 className="font-sans text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08] mt-6">
               Timeless Elegance.
             </h1>
 
@@ -80,10 +80,10 @@ export default function HomePage() {
                   key={pillar.number}
                   className="p-6 rounded-2xl bg-white/6 border border-white/12 backdrop-blur-sm hover:bg-white/10 transition-colors"
                 >
-                  <span className="font-editorial text-2xl font-semibold text-purple-300">
+                  <span className="font-sans text-xl font-bold text-purple-300">
                     {pillar.number}
                   </span>
-                  <h2 className="font-editorial text-2xl font-semibold text-white mt-2">
+                  <h2 className="font-sans text-xl font-bold text-white mt-2">
                     {pillar.title}
                   </h2>
                   <p className="text-sm text-white/70 mt-1">
@@ -96,81 +96,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. The Collections (#collections) — Clean non-overlapping Craft Vault card */}
+      {/* 1.5 Featured Ads Section (Slides every 2 seconds, Admin-approved) */}
+      <HomeAdSlider />
+
+      {/* 2. The Collections (#collections) — Continuous Right-Sliding Loop */}
       <section
         id="collections"
-        className="max-w-7xl mx-auto px-4 sm:px-8 py-24"
+        className="max-w-7xl mx-auto px-4 sm:px-8 py-20"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.26em] text-[#6247aa] font-semibold">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-[#3b1d7a] font-semibold">
               Find Your Something
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#191624] mt-2">
+            <h2 className="font-sans text-3xl sm:text-4xl font-bold text-black mt-2 tracking-tight">
               The Collections.
             </h2>
           </div>
           <Link
             href="/store"
-            className="text-xs uppercase tracking-[0.18em] font-semibold text-[#6247aa] hover:text-[#4c3589] transition-colors"
+            className="text-xs uppercase tracking-[0.18em] font-semibold text-[#3b1d7a] hover:text-[#281058] transition-colors"
           >
             Explore All Store Pieces →
           </Link>
         </div>
 
-        <Link
-          href={`/collections/${craftVault.slug}`}
-          className="group block rounded-3xl overflow-hidden border border-[#6247aa]/15 bg-white shadow-sm hover:shadow-xl hover:shadow-[#6247aa]/10 transition-all"
-        >
-          <div className="grid md:grid-cols-12">
-            {/* Editorial Visual Panel */}
-            <div className="md:col-span-5 bg-gradient-to-br from-[#2d1e59] via-[#4c3589] to-[#6247aa] p-8 sm:p-10 flex flex-col justify-between min-h-[260px] text-white">
-              <div className="flex items-center justify-between gap-2">
-                <span className="px-3 py-1 rounded-full bg-white/15 text-[10px] font-bold uppercase tracking-[0.2em]">
-                  {craftVault.badge}
-                </span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-purple-200">
-                  elvora
-                </span>
-              </div>
-              <div className="pt-8">
-                <p className="text-[11px] uppercase tracking-[0.24em] text-purple-200 font-semibold">
-                  Curated Collection
-                </p>
-                <p className="font-editorial text-4xl sm:text-5xl font-semibold mt-1">
-                  {craftVault.name}
-                </p>
-              </div>
-            </div>
-
-            {/* Details Panel — Zero overlapping labels */}
-            <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-between">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.24em] text-[#6247aa] font-semibold">
-                  {craftVault.tagline}
-                </p>
-                <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#191624] mt-2 group-hover:text-[#6247aa] transition-colors">
-                  {craftVault.name}
-                </h3>
-                <p className="text-sm sm:text-base text-[#645f73] mt-3 leading-relaxed max-w-xl">
-                  Curated collection by {craftVault.curator}. Thoughtfully
-                  selected creations brought together under the ELVORA Edition.
-                </p>
-              </div>
-              <div className="mt-8 flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#6247aa] group-hover:translate-x-1 transition-transform">
-                  Explore Collection →
-                </span>
-                <span className="px-3 py-1 rounded-full bg-[#efeaf9] text-[#4c3589] text-[11px] font-semibold">
-                  {INITIAL_PRODUCTS.filter(
-                    (p) => p.collectionSlug === craftVault.slug
-                  ).length}{" "}
-                  Curated Pieces
-                </span>
-              </div>
-            </div>
-          </div>
-        </Link>
+        <CollectionsMarquee />
       </section>
 
       {/* 3. New Arrivals */}
@@ -180,7 +131,7 @@ export default function HomePage() {
             <p className="text-[11px] uppercase tracking-[0.26em] text-[#6247aa] font-semibold">
               Newly Added
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#191624] mt-2">
+            <h2 className="font-sans text-3xl sm:text-4xl font-bold text-[#191624] mt-2 tracking-tight">
               New Arrivals.
             </h2>
           </div>
@@ -197,7 +148,7 @@ export default function HomePage() {
             <p className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#efeaf9] text-[#4c3589] text-[10px] font-bold uppercase tracking-[0.22em]">
               Incoming Creations
             </p>
-            <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#191624] mt-4">
+            <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#191624] mt-4">
               New products arriving soon.
             </h3>
             <p className="text-sm text-[#645f73] max-w-md mx-auto mt-2">
@@ -221,7 +172,7 @@ export default function HomePage() {
           <p className="text-[11px] uppercase tracking-[0.28em] text-purple-300 font-semibold">
             The World of ELVORA
           </p>
-          <h2 className="font-editorial text-4xl sm:text-6xl font-semibold mt-4 leading-tight">
+          <h2 className="font-sans text-3xl sm:text-5xl font-bold mt-4 leading-tight tracking-tight">
             Discover the extraordinary in the everyday.
           </h2>
           <p className="text-sm sm:text-base text-white/75 max-w-xl mx-auto mt-4">
@@ -247,7 +198,7 @@ export default function HomePage() {
             <p className="text-[11px] uppercase tracking-[0.26em] text-[#6247aa] font-semibold">
               Our Story
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#191624] mt-3 leading-tight">
+            <h2 className="font-sans text-3xl sm:text-4xl font-bold text-[#191624] mt-3 leading-tight tracking-tight">
               More than a store. A discovery.
             </h2>
             <p className="text-sm sm:text-base text-[#645f73] mt-5 leading-relaxed">
@@ -276,28 +227,27 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-3xl bg-gradient-to-br from-[#efeaf9] via-[#f7f4fc] to-white border border-[#6247aa]/15 p-10 sm:p-14 text-center">
-              <p className="font-editorial text-5xl sm:text-6xl font-semibold text-[#6247aa]">
-                elvora.
-              </p>
-              <p className="text-xs uppercase tracking-[0.26em] text-[#4c3589] font-semibold mt-4">
+            <div className="rounded-3xl bg-gradient-to-br from-[#ebe4f8] via-[#f5f1fc] to-white border border-[#3b1d7a]/15 p-10 sm:p-14 text-center">
+              <div className="flex justify-center overflow-hidden h-24 sm:h-28 max-w-[300px] sm:max-w-[340px] mx-auto">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/logoblack.png"
+                  alt="ELVORA"
+                  className="w-full h-full object-contain scale-[2.2]"
+                />
+              </div>
+              <p className="text-xs uppercase tracking-[0.26em] text-[#281058] font-semibold mt-4">
                 Discover the Art of Living
               </p>
-              <div className="mt-8 grid grid-cols-3 gap-4 border-t border-[#6247aa]/15 pt-6 text-xs text-[#645f73]">
+              <div className="mt-8 grid grid-cols-2 gap-4 border-t border-[#3b1d7a]/15 pt-6 text-xs text-[#5a536b]">
                 <div>
-                  <p className="font-editorial text-2xl font-semibold text-[#191624]">
+                  <p className="font-sans text-2xl font-bold text-black">
                     100%
                   </p>
                   <p>Authentic</p>
                 </div>
                 <div>
-                  <p className="font-editorial text-2xl font-semibold text-[#191624]">
-                    14 Days
-                  </p>
-                  <p>Easy Returns</p>
-                </div>
-                <div>
-                  <p className="font-editorial text-2xl font-semibold text-[#191624]">
+                  <p className="font-sans text-2xl font-bold text-black">
                     Worldwide
                   </p>
                   <p>Delivery</p>
@@ -316,7 +266,7 @@ export default function HomePage() {
               <Star className="w-3.5 h-3.5" />
               Partner With ELVORA
             </p>
-            <h2 className="font-editorial text-3xl sm:text-5xl font-semibold mt-3 leading-tight">
+            <h2 className="font-sans text-3xl sm:text-4xl font-bold mt-3 leading-tight tracking-tight">
               Want to sell your product on our website? Join with us.
             </h2>
             <p className="text-sm sm:text-base text-white/75 mt-4 leading-relaxed">

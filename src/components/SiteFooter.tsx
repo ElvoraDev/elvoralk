@@ -7,18 +7,21 @@ export function SiteFooter() {
   return (
     <footer
       id="contact"
-      className="bg-[#191330] text-white pt-20 pb-10 border-t border-white/10"
+      className="bg-[#110628] text-white pt-20 pb-10 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-3">
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center overflow-hidden h-12 sm:h-14 w-44 sm:w-56"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.png"
                 alt={BRAND.name}
-                className="h-10 w-auto object-contain"
+                className="w-full h-full object-contain scale-[1.8]"
               />
             </Link>
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">

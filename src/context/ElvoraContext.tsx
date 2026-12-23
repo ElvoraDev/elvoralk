@@ -3,6 +3,12 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { INITIAL_NOTIFICATIONS } from "@/lib/store-data";
 import { CartItem, NotificationItem, Product } from "@/lib/types";
+import {
+  CurrencyCode,
+  currencyForCountry,
+  formatCurrencyFromLkr,
+  formatCurrencyFromUsd,
+} from "@/lib/currency";
 
 interface ElvoraContextValue {
   cart: CartItem[];
@@ -17,6 +23,11 @@ interface ElvoraContextValue {
   vipModalOpen: boolean;
   notificationsOpen: boolean;
   aiOpen: boolean;
+  currency: CurrencyCode;
+  countryCode: string;
+  setCurrency: (code: CurrencyCode) => void;
+  formatUsd: (amountUsd: number) => string;
+  formatLkrAuto: (amountLkr: number) => string;
   setBagOpen: (open: boolean, tab?: "bag" | "wishlist") => void;
   setBagTab: (tab: "bag" | "wishlist") => void;
   setCheckoutOpen: (open: boolean) => void;
@@ -48,6 +59,56 @@ export function ElvoraProvider({ children }: { children: React.ReactNode }) {
   const [vipModalOpen, setVipModalOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
+  const [currency, setCurrencyState] = useState<CurrencyCode>("USD");
+  const [countryCode, setCountryCode] = useState<string>("US");
+
+  useEffect(() => {
+    try {
+      const manual = localStorage.getItem("elvora_currency_manual") as CurrencyCode | null;
+      if (manual) {
+        setCurrencyState(manual);
+        return;
+      }
+      const cachedCountry = sessionStorage.getItem("elvora_country_code");
+      if (cachedCountry) {
+        setCountryCode(cachedCountry);
+        setCurrencyState(currencyForCountry(cachedCountry));
+        return;
+      }
+    } catch {
+      // ignore
+    }
+
+    fetch("https://ipapi.co/json/")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { country_code?: string } | null) => {
+        if (data?.country_code) {
+          const cc = data.country_code.toUpperCase();
+          setCountryCode(cc);
+          setCurrencyState(currencyForCountry(cc));
+          try {
+            sessionStorage.setItem("elvora_country_code", cc);
+          } catch {
+            // ignore
+          }
+        }
+      })
+      .catch(() => {
+        // fallback stays USD
+      });
+  }, []);
+
+  const setCurrency = (code: CurrencyCode) => {
+    setCurrencyState(code);
+    try {
+      localStorage.setItem("elvora_currency_manual", code);
+    } catch {
+      // ignore
+    }
+  };
+
+  const formatUsd = (amountUsd: number) => formatCurrencyFromUsd(amountUsd, currency);
+  const formatLkrAuto = (amountLkr: number) => formatCurrencyFromLkr(amountLkr, currency);
 
   useEffect(() => {
     try {
@@ -179,6 +240,11 @@ export function ElvoraProvider({ children }: { children: React.ReactNode }) {
         vipModalOpen,
         notificationsOpen,
         aiOpen,
+        currency,
+        countryCode,
+        setCurrency,
+        formatUsd,
+        formatLkrAuto,
         setBagOpen,
         setBagTab,
         setCheckoutOpen,
